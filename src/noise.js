@@ -15,8 +15,12 @@ export class SimplexNoise {
     const p = new Uint8Array(256);
     for (let i = 0; i < 256; i++) p[i] = i;
 
-    // Shuffle using seed
-    let s = seed;
+    // Shuffle using seed.
+    // The LCG below only works on positive integers: a fractional seed makes
+    // `s % (i + 1)` fractional, so every swap hits an undefined index and the
+    // whole table collapses to a single value (flat, repetitive terrain).
+    let s = Math.floor(Math.abs(Number(seed))) % 2147483647;
+    if (!Number.isFinite(s) || s === 0) s = 1;
     for (let i = 255; i > 0; i--) {
       s = (s * 16807 + 0) % 2147483647;
       const j = s % (i + 1);

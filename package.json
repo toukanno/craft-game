@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "npx serve .",
-    "start": "npx serve ."
+    "start": "npx serve .",
+    "test": "node --test tests/noise.test.js"
   },
   "keywords": ["game", "voxel", "minecraft", "threejs", "browser"],
   "license": "MIT"
